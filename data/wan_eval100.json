@@ -1,0 +1,402 @@
+[
+ {
+  "idx": 0,
+  "prompt": "a still video of mosquito biting human"
+ },
+ {
+  "idx": 2,
+  "prompt": "a snake crawling on a wooden flooring"
+ },
+ {
+  "idx": 4,
+  "prompt": "close up of a scorpion on a rock"
+ },
+ {
+  "idx": 6,
+  "prompt": "underwater footage of an octopus in a coral reef"
+ },
+ {
+  "idx": 8,
+  "prompt": "red dragonfly perched on green leaf"
+ },
+ {
+  "idx": 10,
+  "prompt": "a tree house in the woods"
+ },
+ {
+  "idx": 12,
+  "prompt": "architecture and designs of buildings in central london"
+ },
+ {
+  "idx": 14,
+  "prompt": "view of the sky through a building"
+ },
+ {
+  "idx": 16,
+  "prompt": "a wooden house overseeing the lake"
+ },
+ {
+  "idx": 18,
+  "prompt": "low angle footage of an apartment building"
+ },
+ {
+  "idx": 20,
+  "prompt": "tofu dish with rose garnish"
+ },
+ {
+  "idx": 22,
+  "prompt": "fresh lemonade in bottles"
+ },
+ {
+  "idx": 24,
+  "prompt": "cooking on electric stove"
+ },
+ {
+  "idx": 26,
+  "prompt": "fresh dim sum set up on a bamboo steam tray for cooking"
+ },
+ {
+  "idx": 28,
+  "prompt": "squeezing a slice of fruit"
+ },
+ {
+  "idx": 30,
+  "prompt": "a chef slicing a cucumber"
+ },
+ {
+  "idx": 32,
+  "prompt": "a bearded man putting a vinyl record on a vinyl player"
+ },
+ {
+  "idx": 34,
+  "prompt": "seller showing room to a couple"
+ },
+ {
+  "idx": 36,
+  "prompt": "pregnant woman exercising with trainer"
+ },
+ {
+  "idx": 38,
+  "prompt": "man and a woman eating while watching a movie"
+ },
+ {
+  "idx": 40,
+  "prompt": "living room with party decoration"
+ },
+ {
+  "idx": 42,
+  "prompt": "men walking in the office hallway"
+ },
+ {
+  "idx": 44,
+  "prompt": "kids playing in the indoor tent"
+ },
+ {
+  "idx": 46,
+  "prompt": "young people celebrating new year at the office"
+ },
+ {
+  "idx": 48,
+  "prompt": "people sitting in a conference room"
+ },
+ {
+  "idx": 50,
+  "prompt": "a stack of dried leaves burning in a forest"
+ },
+ {
+  "idx": 52,
+  "prompt": "forest trees and a medieval castle at sunset"
+ },
+ {
+  "idx": 54,
+  "prompt": "low angle shot of baobab tree"
+ },
+ {
+  "idx": 56,
+  "prompt": "jack o lantern hanging on a tree"
+ },
+ {
+  "idx": 58,
+  "prompt": "a plant surrounded by fallen leaves"
+ },
+ {
+  "idx": 60,
+  "prompt": "a footage of a frozen river"
+ },
+ {
+  "idx": 62,
+  "prompt": "drone shot of a beautiful sunrise at the mountains"
+ },
+ {
+  "idx": 64,
+  "prompt": "view of houses with bush fence under a blue and cloudy sky"
+ },
+ {
+  "idx": 66,
+  "prompt": "close up view of lighted candles"
+ },
+ {
+  "idx": 68,
+  "prompt": "clouds over railway"
+ },
+ {
+  "idx": 70,
+  "prompt": "big cargo ship passing on the shore"
+ },
+ {
+  "idx": 72,
+  "prompt": "vehicle stops for an ambulance passing through city traffic"
+ },
+ {
+  "idx": 74,
+  "prompt": "zombies attacking a woman and a boy inside a car"
+ },
+ {
+  "idx": 76,
+  "prompt": "flow of traffic in the city"
+ },
+ {
+  "idx": 78,
+  "prompt": "footage of the street with people and vehicle passing by in the rain"
+ },
+ {
+  "idx": 80,
+  "prompt": "a shark is swimming in the ocean by Hokusai, in the style of Ukiyo"
+ },
+ {
+  "idx": 82,
+  "prompt": "Gwen Stacy reading a book, Van Gogh style"
+ },
+ {
+  "idx": 84,
+  "prompt": "Snow rocky mountains peaks canyon. snow blanketed rocky mountains surround and shadow deep canyons. the canyons twist and bend through the high elevated mountain peaks, pixel art"
+ },
+ {
+  "idx": 86,
+  "prompt": "Snow rocky mountains peaks canyon. snow blanketed rocky mountains surround and shadow deep canyons. the canyons twist and bend through the high elevated mountain peaks, surrealism style"
+ },
+ {
+  "idx": 88,
+  "prompt": "Snow rocky mountains peaks canyon. snow blanketed rocky mountains surround and shadow deep canyons. the canyons twist and bend through the high elevated mountain peaks, oil painting"
+ },
+ {
+  "idx": 90,
+  "prompt": "a green vase"
+ },
+ {
+  "idx": 92,
+  "prompt": "a yellow bird"
+ },
+ {
+  "idx": 94,
+  "prompt": "a red umbrella"
+ },
+ {
+  "idx": 96,
+  "prompt": "a green chair"
+ },
+ {
+  "idx": 98,
+  "prompt": "a yellow umbrella"
+ },
+ {
+  "idx": 100,
+  "prompt": "A person is bandaging"
+ },
+ {
+  "idx": 102,
+  "prompt": "A person is giving or receiving award"
+ },
+ {
+  "idx": 104,
+  "prompt": "A person is sailing"
+ },
+ {
+  "idx": 106,
+  "prompt": "A person is push up"
+ },
+ {
+  "idx": 108,
+  "prompt": "A person is throwing axe"
+ },
+ {
+  "idx": 110,
+  "prompt": "a baseball glove and a skateboard"
+ },
+ {
+  "idx": 112,
+  "prompt": "a teddy bear and a frisbee"
+ },
+ {
+  "idx": 114,
+  "prompt": "a train and a boat"
+ },
+ {
+  "idx": 116,
+  "prompt": "a sandwich and a book"
+ },
+ {
+  "idx": 118,
+  "prompt": "a knife and a tv"
+ },
+ {
+  "idx": 120,
+  "prompt": "a kite"
+ },
+ {
+  "idx": 122,
+  "prompt": "a snowboard"
+ },
+ {
+  "idx": 124,
+  "prompt": "an oven"
+ },
+ {
+  "idx": 126,
+  "prompt": "a donut"
+ },
+ {
+  "idx": 128,
+  "prompt": "a banana"
+ },
+ {
+  "idx": 130,
+  "prompt": "Splash of turquoise water in extreme slow motion, alpha channel included."
+ },
+ {
+  "idx": 132,
+  "prompt": "The bund Shanghai, oil painting"
+ },
+ {
+  "idx": 134,
+  "prompt": "Sunset time lapse at the beach with moving clouds and colors in the sky."
+ },
+ {
+  "idx": 136,
+  "prompt": "a drone flying over a snowy forest."
+ },
+ {
+  "idx": 138,
+  "prompt": "a shark is swimming in the ocean."
+ },
+ {
+  "idx": 140,
+  "prompt": "indoor movie theater"
+ },
+ {
+  "idx": 143,
+  "prompt": "lighthouse"
+ },
+ {
+  "idx": 144,
+  "prompt": "indoor library"
+ },
+ {
+  "idx": 146,
+  "prompt": "science museum"
+ },
+ {
+  "idx": 148,
+  "prompt": "sky"
+ },
+ {
+  "idx": 150,
+  "prompt": "a sheep on the left of a cow, front view"
+ },
+ {
+  "idx": 152,
+  "prompt": "a sports ball on the right of a baseball bat, front view"
+ },
+ {
+  "idx": 154,
+  "prompt": "a surfboard on the bottom of skis, front view"
+ },
+ {
+  "idx": 156,
+  "prompt": "a microwave on the bottom of an oven, front view"
+ },
+ {
+  "idx": 158,
+  "prompt": "an apple on the top of a sandwich, front view"
+ },
+ {
+  "idx": 160,
+  "prompt": "a truck slowing down to stop"
+ },
+ {
+  "idx": 162,
+  "prompt": "an airplane landing smoothly on a runway"
+ },
+ {
+  "idx": 164,
+  "prompt": "a car slowing down to stop"
+ },
+ {
+  "idx": 166,
+  "prompt": "a zebra taking a peaceful walk"
+ },
+ {
+  "idx": 168,
+  "prompt": "a motorcycle accelerating to gain speed"
+ },
+ {
+  "idx": 170,
+  "prompt": "A tranquil tableau of a bowl"
+ },
+ {
+  "idx": 172,
+  "prompt": "A tranquil tableau of a country estate's library featured elegant wooden shelves"
+ },
+ {
+  "idx": 174,
+  "prompt": "A tranquil tableau of a picturesque barn was painted a warm shade of red and nestled in a picturesque meadow"
+ },
+ {
+  "idx": 176,
+  "prompt": "a laptop, frozen in time"
+ },
+ {
+  "idx": 178,
+  "prompt": "A tranquil tableau of the Stonehenge presented itself as an enigmatic puzzle, each colossal stone meticulously placed against the backdrop of tranquility"
+ },
+ {
+  "idx": 180,
+  "prompt": "A panda drinking coffee in a cafe in Paris, in super slow motion"
+ },
+ {
+  "idx": 182,
+  "prompt": "A couple in formal evening wear going home get caught in a heavy downpour with umbrellas, zoom out"
+ },
+ {
+  "idx": 184,
+  "prompt": "Snow rocky mountains peaks canyon. snow blanketed rocky mountains surround and shadow deep canyons. the canyons twist and bend through the high elevated mountain peaks, pan left"
+ },
+ {
+  "idx": 186,
+  "prompt": "A beautiful coastal beach in spring, waves lapping on sand, featuring a steady and smooth perspective"
+ },
+ {
+  "idx": 188,
+  "prompt": "A boat sailing leisurely along the Seine River with the Eiffel Tower in background, featuring a steady and smooth perspective"
+ },
+ {
+  "idx": 190,
+  "prompt": "a person placing an octopus dish on a marble surface"
+ },
+ {
+  "idx": 192,
+  "prompt": "a motorcycle slowing down to stop"
+ },
+ {
+  "idx": 194,
+  "prompt": "Campfire at night in a snowy forest with starry sky in the background."
+ },
+ {
+  "idx": 196,
+  "prompt": "graveyard at sunset"
+ },
+ {
+  "idx": 198,
+  "prompt": "raceway"
+ }
+]

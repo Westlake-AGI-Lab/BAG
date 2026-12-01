@@ -1,0 +1,20 @@
+# Core (tested versions in parentheses; nearby versions should work)
+torch>=2.4            # (2.5.1+cu124)
+diffusers>=0.36       # (0.36.0) — FLUX + Qwen-Image backbones
+transformers>=4.44    # (4.57.3)
+accelerate            # (1.12.0) — diffusers model loading
+numpy                 # (1.26.4)
+pandas                # (2.3.3)
+scikit-learn          # (1.7.2)
+lpips==0.1.4          # search objective + evaluation
+opencv-python         # (4.11.0) — image SSIM
+scikit-image          # (0.25.2) — video SSIM
+pyyaml                # (6.0.3)
+pillow                # (12.1.0)
+sentencepiece         # FLUX/Wan text encoders
+protobuf
+
+# Optional
+# hpsv2               # only for `objective: hps` (BAG-R variant)
+# wan                 # only for the Wan backbone — install the official Wan2.1 repo:
+#                       git clone https://github.com/Wan-Video/Wan2.1 && pip install -e Wan2.1

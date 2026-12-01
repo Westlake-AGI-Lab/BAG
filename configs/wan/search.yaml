@@ -1,0 +1,75 @@
+# BAG stage 1 — offline reference-schedule search on Wan2.1-T2V-1.3B.
+# Paper protocol: 50 VBench prompts x budgets {15,18,21,24}, LPIPS objective on a
+# 17-frame subset vs the same-seed full-compute video (winner re-scored on all
+# frames), ~100 rollouts/cell. Because one rollout is a
+# full video, there is no annealing phase: greedy refinement with a stall kick,
+# a runner-up rescue track, and an annealing burst only when refinement fails to
+# beat the prompt's own SeaCache start ("hill-climb; if that is not enough,
+# anneal and climb again").
+
+backbone: wan
+model_path: models/Wan2.1-T2V-1.3B   # hf download Wan-AI/Wan2.1-T2V-1.3B --local-dir models/Wan2.1-T2V-1.3B
+model_variant: t2v-1.3B
+steps: 50                     # UniPC steps (CFG runs 2 forwards per step)
+size: 832*480
+num_frames: 65
+sample_shift: 5.0
+guidance: 5.0
+seed: 42
+seed_per_prompt: true         # Wan: seed = 42 + prompt idx
+
+prompts: data/wan_train50.json
+budgets: [15, 18, 21, 24]
+
+objective: lpips
+lpips_spatial: false          # Wan convention: per-frame LPIPS values
+objective_frame_stride: 4     # search scores every 4th frame (17 of 65)
+
+output_dir: outputs/wan_search
+reference_dir: null
+save_samples: true
+rng_seed: 0
+
+search:
+  starts:
+    # The prompt's OWN realized SeaCache schedule, trimmed/grown to exactly B.
+    # Runs SeaCache once per prompt at these thresholds (also recorded to
+    # searef_shard{S}.json as the per-prompt SeaCache reference).
+    - {type: sea_probe, name: sea, thresholds: [0.45, 0.4, 0.35, 0.3, 0.25, 0.2]}
+    - {type: warmup, name: warmB2, k_frac: 0.5}     # B/2 consecutive computes + tapered tail
+    - {type: warmup, name: warmB23, k_frac: 0.667}  # 2B/3 warmup
+    - {type: uniform}
+    # previous budget's best with the extra computes inserted at random;
+    # at the lowest budget (no previous mask) a K=5 warmup start instead
+    - {type: warm_prev, fill: random, fallback: {type: warmup, name: warm5, k: 5}}
+
+  sa: {enabled: false}          # no SA phase — every rollout is a full video
+
+  refine:                       # hill-climb: +-1 shift moves, first improvement
+    cap: 120
+    tol: 1.0e-4
+    near_range: 1
+    near_order: pos_first       # +1 then -1
+    n_random: 0
+    plateau: 40                 # stop after 40 consecutive non-improving evals
+    kick_on_stall: true         # 2 random relocations when a sweep stalls
+    restart_sweep: true         # re-shuffle after every accepted move
+
+  # If the runner-up start scored within `margin` of the winner, give it a
+  # (cap / cap_divisor) refinement track and switch if it ends up ahead.
+  dual_track:
+    enabled: true
+    margin: 0.01
+    cap_divisor: 3
+
+  # Annealing burst, fired only when refinement fails to beat the reference
+  # start (sea) by `margin`; afterwards a `repolish_cap` hill-climb re-polish.
+  burst:
+    enabled: true
+    reference_start: sea
+    margin: 0.003
+    iters: 40
+    t0: 0.008
+    t_end: 0.0005
+    moves: {relocate: 0.6, shift: 0.4, shift_range: 3, double: 0.0}
+    repolish_cap: 40

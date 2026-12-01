@@ -1,0 +1,64 @@
+# BAG stage 1 — offline reference-schedule search on FLUX.1-dev.
+# Paper protocol: 120 GenEval prompts x budgets {7,10,13,16,19,22,25}, LPIPS
+# objective vs the same-seed 50-step full-compute image, ~450 rollouts/cell.
+# Any entry can be overridden on the CLI:
+#   --set budgets=[9,13] --set search.sa.iters=40
+
+backbone: flux
+model_path: black-forest-labs/FLUX.1-dev   # HF hub id, or a local FLUX.1-dev directory
+steps: 50                     # sampler steps T (the schedule length)
+seed: 42                      # one fixed seed, shared with the reference
+seed_per_prompt: false        # FLUX: same seed for every prompt
+
+prompts: data/geneval_train120.json
+budgets: [7, 10, 13, 16, 19, 22, 25]   # searched ascending; each warm-starts the next
+
+objective: lpips              # lpips (minimize) | psnr | hps (maximize)
+lpips_spatial: true           # FLUX convention: spatial LPIPS map, then mean
+objective_frame_stride: 1     # images: score everything (videos use a subset)
+
+output_dir: outputs/flux_search
+reference_dir: null           # null -> {output_dir}/references (generated if missing)
+save_samples: true            # keep the final image of each searched cell
+rng_seed: 0                   # per-cell RNG = rng_seed + idx*1000 + B
+
+search:
+  # Start pool. Every entry is repaired to exactly B computes (step 0 pinned).
+  starts:
+    - {type: fixed_steps, name: warm_prior, steps: [0,1,2,3,4,5,7,9,13,19,24,32,44]}
+    # a typical SeaCache schedule on FLUX (threshold 0.6 -> 13 computes at T=50)
+    - {type: fixed_steps, name: seacache, steps: [0,1,2,4,6,9,13,18,25,33,41,47,49]}
+    - {type: front}                       # all budget up front
+    - {type: uniform}
+    - {type: decay, name: decay2, tau: 2.0}   # exponential-gap: dense early
+    - {type: decay, name: decay3, tau: 3.0}
+    - {type: decay, name: decay4, tau: 4.0}
+    - {type: ushape}                      # half head, half tail
+    - {type: random, repeat: 2}
+    - {type: warm_prev, fill: even}       # previous budget's best + evenly inserted extras
+
+  # Simulated-annealing phase from the best starts (set enabled: false for
+  # pure hill-climbing).
+  sa:
+    enabled: true
+    from_top_k: 3               # anneal from the 3 best-scoring starts
+    iters: 70                   # SA iterations per start
+    patience: 30                # stop a start after this many non-improving iters
+    t0: 0.012                   # initial temperature (objective units)
+    t_end: 0.0002               # final temperature (geometric schedule)
+    moves: {relocate: 0.6, shift: 0.25, shift_range: 3, double: 0.15}
+
+  # Greedy first-improvement refinement from the annealed best.
+  refine:
+    cap: 500                    # evaluation budget of this phase
+    tol: 1.0e-5                 # required improvement to accept a move
+    near_range: 4               # try moving each computed step to +-1..4
+    near_order: neg_first       # -4..-1 then +1..+4
+    n_random: 4                 # plus 4 random empty slots per step
+    plateau: null               # no consecutive-failure stop
+    kick_on_stall: false
+    restart_sweep: false        # keep sweeping the same shuffle after a move
+
+  # Wan-style escalations — off on FLUX.
+  dual_track: {enabled: false}
+  burst: {enabled: false}

@@ -1,0 +1,31 @@
+# BAG stage 2 — gate distillation on Qwen-Image.
+# Gate architecture follows FLUX: one 6->8->8 trunk over all six features fused
+# by an 8->32->1 head (449 params), dropout 0.05, weight decay 1e-4. The
+# calibration set (120 prompts) supports a prompt-level validation split:
+# val_split 0.2 with early stop on val AUC.
+
+backbone: qwen
+steps: 50
+states:                          # per-step states along the searched reference schedules (stage 1)
+  - outputs/qwen_search/states_shard*.csv
+
+gate:
+  branches:
+    all:
+      features: [budget_frac, budget_pressure, b_rem_frac, dx_rel, x_rel, staleness]
+      hidden: 8
+      depth: 2
+  head_hidden: [32]
+  dropout: 0.05
+threshold: 0.5
+
+val_split: 0.2
+split_seed: 0
+train_seed: 0
+lr: 1.0e-3
+weight_decay: 1.0e-4
+batch_size: 8192
+epochs: 300
+patience: 30
+
+checkpoint: checkpoints/bag_qwen.pt

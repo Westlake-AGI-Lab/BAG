@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.safetensors
+!checkpoints/*.pt
+models/
+outputs/
+results/
+logs/
+*.log
+.DS_Store

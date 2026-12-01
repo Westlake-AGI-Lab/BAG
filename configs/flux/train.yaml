@@ -1,0 +1,30 @@
+# BAG stage 2 — gate distillation on FLUX.1-dev.
+# Paper recipe: 6->8->8 trunk + 8->32->1 head (449 params), class-balanced BCE
+# on z-scored inputs, AdamW lr 1e-3 / wd 1e-4 / batch 8192, prompt-level 96/24
+# split, up to 300 epochs, deploy the best-val-AUC checkpoint.
+
+backbone: flux
+steps: 50
+states:                          # per-step states along the searched reference schedules (stage 1)
+  - outputs/flux_search/states_shard*.csv
+
+gate:
+  branches:                      # one trunk over all six features (order = checkpoint order)
+    all:
+      features: [budget_frac, budget_pressure, b_rem_frac, dx_rel, x_rel, staleness]
+      hidden: 8
+      depth: 2
+  head_hidden: [32]
+  dropout: 0.05
+threshold: 0.5                   # inference cutoff tau stored in the checkpoint
+
+val_split: 0.2                   # prompt-level held-out fraction (early stop on val AUC)
+split_seed: 0
+train_seed: 0
+lr: 1.0e-3
+weight_decay: 1.0e-4
+batch_size: 8192
+epochs: 300
+patience: 30
+
+checkpoint: checkpoints/bag_flux.pt

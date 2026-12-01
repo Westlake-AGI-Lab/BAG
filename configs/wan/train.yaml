@@ -1,0 +1,35 @@
+# BAG stage 2 — gate distillation on Wan2.1.
+# Paper recipe: one branch per signal group (budget 3->8->8, trajectory 3->8->8)
+# fused by a 16->32->1 head (785 params), no dropout, weight decay 0. The Wan
+# label set is too small for a held-out split, so the gate trains on all
+# prompts (val_split: 0) for a fixed 300 epochs (at batch 8192 over ~10k rows
+# one epoch is two optimizer steps, so this is ~600 optimizer steps).
+
+backbone: wan
+steps: 50
+states:                          # per-step states along the searched reference schedules (stage 1)
+  - outputs/wan_search/states_shard*.csv
+
+gate:
+  branches:
+    budget:
+      features: [budget_frac, budget_pressure, b_rem_frac]
+      hidden: 8
+      depth: 2
+    trajectory:
+      features: [staleness, dx_rel, x_rel]
+      hidden: 8
+      depth: 2
+  head_hidden: [32]
+  dropout: 0.0
+threshold: 0.5
+
+val_split: 0.0                   # train on all prompts, fixed epochs
+train_seed: 3
+lr: 1.0e-3
+weight_decay: 0.0
+batch_size: 8192
+epochs: 300
+patience: 30                     # unused when val_split is 0
+
+checkpoint: checkpoints/bag_wan.pt

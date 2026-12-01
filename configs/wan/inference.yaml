@@ -1,0 +1,24 @@
+# BAG stage 3 — budget-exact generation on Wan2.1-T2V-1.3B.
+# Both CFG branches share the gate's decision; realized NFE == B per branch.
+# Outputs are saved as fp16 tensors (.pt) with an .mp4 preview alongside.
+
+backbone: wan
+model_path: models/Wan2.1-T2V-1.3B   # hf download Wan-AI/Wan2.1-T2V-1.3B --local-dir models/Wan2.1-T2V-1.3B
+model_variant: t2v-1.3B
+steps: 50
+size: 832*480
+num_frames: 65
+sample_shift: 5.0
+guidance: 5.0
+seed: 42
+seed_per_prompt: true         # seed = 42 + prompt idx (paper protocol)
+
+checkpoint: checkpoints/bag_wan.pt
+budget: 15                    # ~3.4x; 19 ~ 2.7x, 24 ~ 2.1x
+threshold: null
+enforce_budget: true
+
+prompts: data/wan_eval100.json
+output_dir: outputs/wan_eval
+generation: {}
+lpips_spatial: false

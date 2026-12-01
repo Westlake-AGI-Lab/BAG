@@ -1,0 +1,22 @@
+# BAG stage 3 — budget-exact generation on FLUX.1-dev.
+# One checkpoint serves every budget and step count: set `budget` (or pass
+# --budget) freely; realized NFE == B exactly. The gate was trained at
+# steps: 50 but transfers to other step counts (e.g. --set steps=25) since its
+# inputs are ratios of step counts.
+
+backbone: flux
+model_path: black-forest-labs/FLUX.1-dev   # HF hub id, or a local FLUX.1-dev directory
+steps: 50
+seed: 42
+seed_per_prompt: false
+
+checkpoint: checkpoints/bag_flux.pt
+budget: 13                    # NFE budget B (~3.8x); 9 ~ 5x, 20 ~ 2.4x
+threshold: null               # null = the checkpoint's tau (0.5)
+enforce_budget: true          # false = guard-off ablation (NFE drifts off B)
+
+prompts: data/drawbench200.txt
+output_dir: outputs/flux_drawbench
+generation: {}                # optional pipe overrides, e.g. {height: 768, width: 768,
+                              #   guidance_scale: 5.0}
+lpips_spatial: true           # used by inference/evaluate.py

@@ -1,0 +1,23 @@
+# BAG stage 3 — budget-exact generation on Qwen-Image.
+# True CFG runs two forwards per step; both branches share the gate's decision,
+# so realized NFE == B per branch.
+
+backbone: qwen
+model_path: models/Qwen-Image-2512   # hf download Qwen/Qwen-Image-2512 --local-dir models/Qwen-Image-2512
+steps: 50
+height: 1024
+width: 1024
+true_cfg_scale: 4.0
+negative_prompt: " "
+seed: 42
+seed_per_prompt: false
+
+checkpoint: checkpoints/bag_qwen.pt
+budget: 15                    # ~3.3x; 9 ~ 5.6x
+threshold: null
+enforce_budget: true
+
+prompts: data/drawbench200.txt
+output_dir: outputs/qwen_drawbench
+generation: {}
+lpips_spatial: true

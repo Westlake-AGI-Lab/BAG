@@ -1,0 +1,64 @@
+# BAG stage 1 — offline reference-schedule search on Qwen-Image-2512 (T2I, 20B MMDiT).
+# Search profile follows Wan: rollouts are expensive (true CFG = 2 forwards/step),
+# so no annealing phase — greedy refinement with a stall kick, a runner-up rescue
+# track, and an annealing burst only when refinement stalls near the best start.
+
+backbone: qwen
+model_path: models/Qwen-Image-2512   # hf download Qwen/Qwen-Image-2512 --local-dir models/Qwen-Image-2512
+steps: 50
+height: 1024
+width: 1024
+true_cfg_scale: 4.0            # Qwen default; both CFG branches share one decision
+negative_prompt: " "
+seed: 42
+seed_per_prompt: false
+
+prompts: data/geneval_train120.json
+budgets: [7, 10, 13, 16, 19, 22, 25]   # searched ascending; each warm-starts the next
+
+objective: lpips
+lpips_spatial: true
+objective_frame_stride: 1
+
+output_dir: outputs/qwen_search
+reference_dir: null
+save_samples: true
+rng_seed: 0
+
+search:
+  # Start pool: the prompt's own realized SeaCache schedule (probe thresholds
+  # calibrated on Qwen-Image-2512), warmup family, uniform, and the previous
+  # budget's winner.
+  starts:
+    - {type: sea_probe, name: sea, thresholds: [2.0, 1.4, 1.0, 0.7, 0.5, 0.35]}
+    - {type: warmup, name: warmB2, k_frac: 0.5}
+    - {type: warmup, name: warmB23, k_frac: 0.667}
+    - {type: uniform}
+    - {type: warm_prev, fill: random, fallback: {type: warmup, name: warm5, k: 5}}
+
+  sa: {enabled: false}
+
+  refine:                       # hill-climb: +-1 shift moves, first improvement
+    cap: 120
+    tol: 1.0e-4
+    near_range: 1
+    near_order: pos_first
+    n_random: 0
+    plateau: 40
+    kick_on_stall: true
+    restart_sweep: true
+
+  dual_track:                   # runner-up rescue when two starts are close
+    enabled: true
+    margin: 0.01
+    cap_divisor: 3
+
+  burst:                        # anneal-and-reclimb when refinement stalls near the best start
+    enabled: true
+    reference_start: sea
+    margin: 0.003
+    iters: 40
+    t0: 0.008
+    t_end: 0.0005
+    moves: {relocate: 0.6, shift: 0.4, shift_range: 3, double: 0.0}
+    repolish_cap: 40
