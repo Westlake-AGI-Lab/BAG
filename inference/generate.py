@@ -16,6 +16,7 @@ Per shard, a schedules_b{B}_shard{S}.json records each prompt's realized
 computed steps, NFE, and cuda-synced denoise seconds.
 """
 import json
+import math
 import os
 import sys
 
@@ -25,6 +26,16 @@ from src.features import CacheController
 from src.gate import load_checkpoint
 from src.prompts import load_prompts, prompt_filename
 from src.backbones import build_backbone
+
+
+def _check_rollout(ctl, T, B, enforce):
+    """Fail fast if the backbone did not run the expected forward schedule."""
+    if len(ctl.realized) != T:
+        raise RuntimeError(f"rollout ran {len(ctl.realized)}/{T} steps")
+    if not math.isfinite(ctl.denoise_s):
+        raise RuntimeError("rollout timer did not close (denoise_s is not finite)")
+    if enforce and ctl.n_compute != B:
+        raise RuntimeError(f"realized NFE {ctl.n_compute} != budget {B}")
 
 
 def main():
@@ -42,11 +53,13 @@ def main():
     gate = load_checkpoint(cfg.checkpoint, threshold=cfg.get("threshold"))
     backbone = build_backbone(cfg)
     enforce = bool(cfg.get("enforce_budget", True))
+    save_tensor = bool(cfg.get("save_tensor", True))
     gen_kw = dict(cfg.get("generation") or {})  # e.g. height/width/guidance_scale overrides
 
     def run(prompt, seed):
         ctl = CacheController(T, B, gate=gate, enforce_budget=enforce, record=False)
         out = backbone.rollout(backbone.encode(prompt), ctl, seed, **gen_kw)
+        _check_rollout(ctl, T, B, enforce)
         return out, ctl
 
     if args.prompt is not None:
@@ -70,7 +83,8 @@ def main():
     for n, item in enumerate(items):
         idx = item["idx"]
         path = os.path.join(out_dir, prompt_filename(idx, backbone.output_ext))
-        if str(idx) in schedules and os.path.exists(path):
+        done = os.path.exists(path) or (backbone.output_ext == "pt" and not save_tensor)
+        if str(idx) in schedules and done:
             continue
         seed = int(cfg.seed) + (idx if cfg.get("seed_per_prompt", False) else 0)
         out, ctl = run(item["prompt"], seed)

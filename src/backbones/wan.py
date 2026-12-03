@@ -217,14 +217,17 @@ class WanBackbone:
         return out
 
     def save_output(self, out, path):
-        if not path.endswith(".mp4"):
+        save_tensor = bool(self.cfg.get("save_tensor", True))
+        save_preview = bool(self.cfg.get("save_preview", True))
+        if save_tensor and not path.endswith(".mp4"):
             torch.save(out.half(), path)
-        try:  # mp4 preview alongside the tensor
-            from wan.utils.utils import cache_video
-            cache_video(tensor=out[None], save_file=os.path.splitext(path)[0] + ".mp4",
-                        fps=16, nrow=1, normalize=True, value_range=(-1, 1))
-        except Exception:
-            pass
+        if save_preview:
+            try:  # mp4 preview alongside the tensor
+                from wan.utils.utils import cache_video
+                cache_video(tensor=out[None], save_file=os.path.splitext(path)[0] + ".mp4",
+                            fps=16, nrow=1, normalize=True, value_range=(-1, 1))
+            except Exception:
+                pass
 
     def load_output(self, path):
         return torch.load(path, map_location="cpu", weights_only=True).float()

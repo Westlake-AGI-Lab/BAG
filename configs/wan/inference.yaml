@@ -1,6 +1,7 @@
 # BAG stage 3 — budget-exact generation on Wan2.1-T2V-1.3B.
 # Both CFG branches share the gate's decision; realized NFE == B per branch.
-# Outputs are saved as fp16 tensors (.pt) with an .mp4 preview alongside.
+# Outputs are fp16 tensors (.pt) with an .mp4 preview alongside. Disable either
+# independently; evaluate.py requires save_tensor=true because it reads .pt.
 
 backbone: wan
 model_path: models/Wan2.1-T2V-1.3B   # hf download Wan-AI/Wan2.1-T2V-1.3B --local-dir models/Wan2.1-T2V-1.3B
@@ -20,5 +21,7 @@ enforce_budget: true
 
 prompts: data/wan_eval100.json
 output_dir: outputs/wan_eval
+save_tensor: true            # .pt, required by inference/evaluate.py
+save_preview: true           # .mp4, for quick viewing
 generation: {}
 lpips_spatial: false

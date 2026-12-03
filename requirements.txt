@@ -1,6 +1,8 @@
 # Core (tested versions in parentheses; nearby versions should work)
 torch>=2.4            # (2.5.1+cu124)
-diffusers>=0.36       # (0.36.0) — FLUX + Qwen-Image backbones
+# Qwen-Image targets diffusers 0.36.x. 0.37 reworked the transformer API and
+# can silently disable true CFG with BAG's pipeline contract.
+diffusers>=0.36,<0.37
 transformers>=4.44    # (4.57.3)
 accelerate            # (1.12.0) — diffusers model loading
 numpy                 # (1.26.4)
