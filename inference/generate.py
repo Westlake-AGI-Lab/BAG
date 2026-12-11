@@ -80,6 +80,24 @@ def main():
             schedules = json.load(f)
     else:
         schedules = {}
+    run_cfg = {"backbone": cfg.backbone, "steps": T, "budget": B, "seed": int(cfg.seed),
+               "seed_per_prompt": bool(cfg.get("seed_per_prompt", False)),
+               "checkpoint": os.path.basename(cfg.checkpoint),
+               "prompts": os.path.basename(cfg.prompts),
+               "threshold": gate.threshold, "enforce_budget": enforce, "generation": gen_kw}
+    cfg_path = os.path.join(out_dir, "run_config.json")
+    if os.path.exists(cfg_path):
+        with open(cfg_path) as f:
+            prev_cfg = json.load(f)
+        if prev_cfg != run_cfg:
+            raise RuntimeError(f"{out_dir} has outputs from a different config; use a new output_dir")
+    else:
+        if schedules:
+            raise RuntimeError(f"{out_dir} has schedules without run_config.json; use a new output_dir")
+        tmp_cfg = f"{cfg_path}.s{args.shard}.tmp"
+        with open(tmp_cfg, "w") as f:
+            json.dump(run_cfg, f, indent=1, sort_keys=True)
+        os.replace(tmp_cfg, cfg_path)
     for n, item in enumerate(items):
         idx = item["idx"]
         path = os.path.join(out_dir, prompt_filename(idx, backbone.output_ext))

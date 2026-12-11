@@ -47,6 +47,8 @@ def main():
         if not m:
             continue
         idx = int(m.group(1))
+        if str(idx) in per:
+            raise RuntimeError(f"duplicate result file for idx {idx}")
         ref_path = find_reference(args.references, idx, (ext,))
         if ref_path is None:
             missing.append(idx)
@@ -55,7 +57,7 @@ def main():
         if len(per) % 20 == 0:
             print(f"{len(per)}/{len(files)} scored", flush=True)
     if missing:
-        print(f"WARNING: no reference for idx {missing} — skipped", flush=True)
+        raise FileNotFoundError(f"missing references in {args.references} for idx {missing}")
     if not per:
         raise FileNotFoundError(f"no matching references found in {args.references}")
 
@@ -69,6 +71,8 @@ def main():
         with open(f) as fh:
             sched.update(json.load(fh))
     if sched:
+        if set(sched) != set(per):
+            raise RuntimeError(f"schedule/result idx mismatch: {len(sched)} scheduled vs {len(per)} scored")
         summary["nfe_mean"] = round(float(np.mean([v["n_compute"] for v in sched.values()])), 3)
         lat = [v["denoise_s"] for v in sched.values() if np.isfinite(v.get("denoise_s", float("nan")))]
         if lat:
